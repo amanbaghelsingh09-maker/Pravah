@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#294638">
+  <meta name="description" content="PRAVAHA is a student-led community where knowledge flows, skills are shared and students grow together.">
+  <title>PRAVAHA — Knowledge flows. Communities grow.</title>
+  <style>
+    :root {
+      --green: #294638;
+      --green-dark: #1d3429;
+      --ivory: #f1eee5;
+      --sand: #c7a982;
+      --clay: #b56f55;
+      --ink: #353535;
+      --muted: #6c716b;
+      --white: #fffefa;
+      --line: rgba(41,70,56,.16);
+      --shadow: 0 18px 50px rgba(35,53,43,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--white);
+      font-family: Poppins, "Trebuchet MS", Arial, sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,254,250,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { text-decoration:none; color:var(--green); font-family: Georgia,serif; font-weight:700; letter-spacing:.19em; font-size:1.3rem; }
+    .nav-links { display:flex; align-items:center; gap:25px; }
+    .nav-links a { text-decoration:none; font-size:.9rem; color:var(--green); }
+    .nav-links a:hover { color:var(--clay); }
+    .menu-btn { display:none; border:1px solid var(--line); background:transparent; color:var(--green); border-radius:10px; padding:8px 12px; font-size:1rem; }
+    .hero { background:var(--ivory); padding:90px 0 82px; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:50px; }
+    .eyebrow { color:var(--clay); text-transform:uppercase; letter-spacing:.2em; font-size:.76rem; font-weight:700; }
+    h1,h2,h3 { color:var(--green); font-family: Georgia, "Times New Roman", serif; font-weight:500; line-height:1.13; }
+    h1 { font-size:clamp(2.8rem,7vw,5.3rem); margin:16px 0 22px; letter-spacing:-.045em; }
+    h2 { font-size:clamp(2.1rem,4.5vw,3.3rem); margin:12px 0 18px; letter-spacing:-.025em; }
+    h3 { font-size:1.45rem; margin:12px 0 8px; }
+    .lead { color:#59645c; font-size:1.08rem; max-width:590px; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; padding:13px 22px; border-radius:7px; text-decoration:none; font-weight:700; border:1px solid var(--green); transition:.2s; }
+    .btn-primary { background:var(--green); color:white; }
+    .btn-primary:hover { background:var(--green-dark); transform:translateY(-2px); }
+    .btn-secondary { color:var(--green); background:transparent; }
+    .btn-secondary:hover { background:rgba(41,70,56,.07); }
+    .emblem-card { min-height:330px; display:grid; place-items:center; position:relative; }
+    .emblem { width:min(100%,340px); filter:drop-shadow(0 12px 18px rgba(41,70,56,.08)); }
+    .emblem-caption { text-align:center; color:var(--green); font-family:Georgia,serif; font-size:1.05rem; letter-spacing:.08em; margin-top:-8px; }
+    .section { padding:82px 0; }
+    .section-intro { max-width:690px; margin-bottom:38px; }
+    .section-intro p { color:var(--muted); }
+    .center { text-align:center; margin-left:auto; margin-right:auto; }
+    .pillars { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .card { background:white; border:1px solid var(--line); border-radius:14px; padding:24px; box-shadow:var(--shadow); }
+    .icon { width:42px; height:42px; display:grid; place-items:center; background:var(--ivory); color:var(--green); border-radius:12px; font-size:1.25rem; }
+    .card p { color:var(--muted); margin:0; font-size:.94rem; }
+    .about { background:#f8f6f0; }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:55px; align-items:center; }
+    .quote { border-left:3px solid var(--clay); padding:12px 0 12px 22px; color:var(--green); font-family:Georgia,serif; font-size:1.55rem; line-height:1.45; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:step; }
+    .step { padding:25px; border-top:2px solid var(--sand); background:var(--ivory); border-radius:0 0 12px 12px; }
+    .step-num { color:var(--clay); font-family:Georgia,serif; font-size:2rem; }
+    .step p { color:var(--muted); margin-bottom:0; }
+    .join { background:var(--green); color:#f7f4ec; }
+    .join h2,.join h3 { color:#fffefa; }
+    .join .section-intro p { color:#d9e0d9; }
+    .join-panel { background:#fffefa; color:var(--ink); padding:28px; border-radius:16px; max-width:680px; margin:auto; box-shadow:0 18px 50px rgba(0,0,0,.14); }
+    .join-panel p { color:var(--muted); margin-top:0; }
+    .join-panel .btn { width:100%; cursor:pointer; }
+    .notice { font-size:.84rem; color:var(--muted); margin:14px 0 0!important; }
+    .footer { background:#1d3429; color:#e9eee8; padding:30px 0; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; flex-wrap:wrap; }
+    .footer .brand { color:white; }
+    .footer small { color:#cbd5cc; }
+    @media (max-width:800px) {
+      .hero { padding:65px 0; }
+      .hero-grid,.about-grid { grid-template-columns:1fr; gap:30px; }
+      .emblem-card { min-height:240px; }
+      .emblem { width:250px; }
+      .pillars { grid-template-columns:repeat(2,1fr); }
+      .steps { grid-template-columns:1fr; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 30px,1100px); }
+      .nav-inner { min-height:64px; }
+      .menu-btn { display:block; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; padding:18px 22px; background:var(--white); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:15px; }
+      .nav-links.open { display:flex; }
+      .pillars { grid-template-columns:1fr; }
+      .section { padding:62px 0; }
+      .hero-grid { gap:10px; }
+      .emblem-card { min-height:205px; }
+      .emblem { width:210px; }
+      .quote { font-size:1.3rem; }
+      .join-panel { padding:22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="PRAVAHA home">PRAVAHA</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu ☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#what-we-do">What we do</a><a href="#how-it-works">How it works</a><a href="#join">Join us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A student-led knowledge community</div>
+          <h1>Knowledge flows.<br>Communities grow.</h1>
+          <p class="lead">A space for students across India to exchange skills, share what they know and learn from one another — because everyone has something to teach and something to learn.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#join">Join the community</a>
+            <a class="btn btn-secondary" href="#about">Discover PRAVAHA</a>
+          </div>
+        </div>
+        <div class="emblem-card" aria-label="PRAVAHA flowing wave emblem">
+          <div>
+            <svg class="emblem" viewBox="0 0 360 300" role="img" aria-label="Abstract flowing wave inside a circle">
+              <g fill="none" stroke="#294638" stroke-width="17" stroke-linecap="round">
+                <path d="M65 132 C88 42 151 25 205 82 C240 119 265 148 304 117"/>
+                <path d="M48 160 C100 105 143 111 190 153 C231 190 270 198 317 157"/>
+                <path d="M62 190 C97 255 164 264 211 220 C246 188 275 183 305 199"/>
+              </g>
+              <path d="M290 77 Q312 51 334 47" fill="none" stroke="#B56F55" stroke-width="5" stroke-linecap="round"/>
+              <path d="M303 92 Q330 73 347 72" fill="none" stroke="#B56F55" stroke-width="5" stroke-linecap="round"/>
+              <path d="M314 107 Q337 97 353 98" fill="none" stroke="#B56F55" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <div class="emblem-caption">प्रवाह · The flow of ideas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="section-intro">
+          <div class="eyebrow">Why PRAVAHA exists</div>
+          <h2>Knowledge grows when it is shared.</h2>
+          <p>PRAVAHA is a student-led initiative built on a simple belief: learning should be collaborative, accessible and open to everyone.</p>
+        </div>
+        <div class="quote">“You do not need to know everything to contribute. You only need something you are willing to share.”</div>
+      </div>
+    </section>
+
+    <section class="section" id="what-we-do">
+      <div class="wrap">
+        <div class="section-intro center">
+          <div class="eyebrow">Our community</div>
+          <h2>Learn from one another.</h2>
+          <p>We create simple ways for students to exchange knowledge and build confidence by sharing their skills.</p>
+        </div>
+        <div class="pillars">
+          <article class="card"><div class="icon">✦</div><h3>Learn</h3><p>Explore subjects, ideas and practical skills with fellow students.</p></article>
+          <article class="card"><div class="icon">↗</div><h3>Share</h3><p>Offer a skill, explain a concept or share a useful learning resource.</p></article>
+          <article class="card"><div class="icon">◎</div><h3>Connect</h3><p>Meet curious students who enjoy asking questions and learning together.</p></article>
+          <article class="card"><div class="icon">♡</div><h3>Contribute</h3><p>Use what you know to make another student's learning journey easier.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="how-it-works">
+      <div class="wrap">
+        <div class="section-intro center">
+          <div class="eyebrow">Getting started</div>
+          <h2>Small exchanges. Shared growth.</h2>
+          <p>PRAVAHA begins with a simple, student-friendly cycle.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><h3>Tell us what you know</h3><p>Share a subject, skill or topic you feel comfortable helping someone with.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Tell us what you want to learn</h3><p>Let the community know what you are curious about or currently exploring.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Exchange and grow</h3><p>Take part in peer-learning sessions and share feedback so the community improves.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section join" id="join">
+      <div class="wrap">
+        <div class="section-intro center">
+          <div class="eyebrow" style="color:#d6b58c">Be part of the beginning</div>
+          <h2>Everyone has something to teach.</h2>
+          <p>We're inviting our first group of student members to help shape PRAVAHA. Tell us what you'd like to learn and what you could share.</p>
+        </div>
+        <div class="join-panel">
+          <h3>Join the founding community</h3>
+          <p>Join the PRAVAHA student community by completing our short member-interest form.</p>
+          <!-- PRAVAHA member-interest Google Form -->
+          <a class="btn btn-primary" id="joinLink" href="https://docs.google.com/forms/d/1o5bCRYqVzKzlxbI-wpTQvFIRf2TjrB7iF_yGiWkObjA/viewform" target="_blank" rel="noopener">Register your interest ↗</a>
+          <p class="notice">Your next step starts here: tell us what you want to learn and what skills you can share.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="#home">PRAVAHA</a><br><small>Learn · Share · Grow</small></div>
+      <small>© <span id="year"></span> PRAVAHA. A student-led knowledge community.</small>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -438,5 +438,17 @@ navLinks.querySelectorAll('a').forEach(link=>{
 
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "YOUR_PROJECT_URL";
+  const SUPABASE_PUBLISHABLE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+  const pravahaDB = window.supabase.createClient(
+    https://hzmocdcbjwpflzsygjzz.supabase.co
+    sb_publishable_IjxmRMNOK1PruQnRVxlFDg_IfEtSsav
+  );
+
+  console.log("PRAVAHA database connection ready");
+</script>
 </body>
 </html>

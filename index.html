@@ -477,7 +477,7 @@ async function pravahaSignUp() {
   message.textContent = "Creating account...";
 
   try {
-    const { data, error } = await pravahaDB.auth.signUp({
+    const { data, error } = await  window.pravahaDB.auth.signUp({
       email,
       password,
       options: {

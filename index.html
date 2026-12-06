@@ -450,5 +450,57 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
   console.log("PRAVAHA database connection ready");
 </script>
+<section id="member-access" style="max-width:500px;margin:40px auto;padding:24px;background:#f1eee5;border-radius:12px;color:#294638;">
+  <h2>Join PRAVAHA</h2>
+  <p>Create your account or sign in to participate.</p>
+
+  <input id="member-email" type="email" placeholder="Your email" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <input id="member-password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <button onclick="pravahaSignUp()">Create account</button>
+  <button onclick="pravahaSignIn()">Sign in</button>
+
+  <p id="member-message" aria-live="polite"></p>
+</section>
+
+<script>
+async function pravahaSignUp() {
+  const email = document.getElementById("member-email").value.trim();
+  const password = document.getElementById("member-password").value;
+  const message = document.getElementById("member-message");
+
+  if (!email || !password) {
+    message.textContent = "Please enter your email and password.";
+    return;
+  }
+
+  const { error } = await pravahaDB.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Check your email for a confirmation link.";
+}
+
+async function pravahaSignIn() {
+  const email = document.getElementById("member-email").value.trim();
+  const password = document.getElementById("member-password").value;
+  const message = document.getElementById("member-message");
+
+  const { error } = await pravahaDB.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : "You are signed in to PRAVAHA!";
+}
+</script>
 </body>
 </html>

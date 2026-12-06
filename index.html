@@ -474,19 +474,25 @@ async function pravahaSignUp() {
     return;
   }
 
-  const { error } = await pravahaDB.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: window.location.origin + window.location.pathname
-    }
-  });
+  message.textContent = "Creating account...";
 
-  message.textContent = error
-    ? error.message
-    : "Check your email for a confirmation link.";
+  try {
+    const { data, error } = await pravahaDB.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+
+    message.textContent = "Signup request sent. Please check your email and spam folder.";
+
+  } catch (error) {
+    message.textContent = "Signup failed: " + error.message;
+  }
 }
-
 async function pravahaSignIn() {
   const email = document.getElementById("member-email").value.trim();
   const password = document.getElementById("member-password").value;

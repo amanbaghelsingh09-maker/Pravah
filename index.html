@@ -498,7 +498,7 @@ async function pravahaSignIn() {
   const password = document.getElementById("member-password").value;
   const message = document.getElementById("member-message");
 
-  const { error } = await pravahaDB.auth.signInWithPassword({
+  const { error } = await window.pravahaDB.auth.signInWithPassword({
     email,
     password
   });

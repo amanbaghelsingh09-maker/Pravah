@@ -508,5 +508,70 @@ async function pravahaSignIn() {
     : "You are signed in to PRAVAHA!";
 }
 </script>
+
+<section id="publish-section" style="max-width:700px;margin:40px auto;padding:24px;background:#f1eee5;color:#294638;border-radius:14px;">
+  <h2>Share your ideas with PRAVAHA</h2>
+  <p>Choose a space and publish your thoughts.</p>
+
+  <label for="post-category">Choose a space</label>
+  <select id="post-category">
+    <option value="Forum">Forum</option>
+    <option value="Journal">Journal</option>
+    <option value="Research Lab">Research Lab</option>
+  </select>
+
+  <input id="post-title" type="text" maxlength="200"
+    placeholder="Give your post a title"
+    style="display:block;width:100%;padding:12px;margin:14px 0;">
+
+  <textarea id="post-content" maxlength="50000" rows="8"
+    placeholder="Write your ideas here..."
+    style="display:block;width:100%;padding:12px;margin:14px 0;"></textarea>
+
+  <button onclick="publishPravahaPost()"
+    style="padding:12px 22px;background:#294638;color:white;border:0;border-radius:8px;">
+    Publish
+  </button>
+
+  <p id="publish-message" aria-live="polite"></p>
+</section>
+
+<script>
+async function publishPravahaPost() {
+  const message = document.getElementById("publish-message");
+  const title = document.getElementById("post-title").value.trim();
+  const content = document.getElementById("post-content").value.trim();
+  const category = document.getElementById("post-category").value;
+
+  message.textContent = "Publishing...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await window.pravahaDB.auth.getUser();
+
+    if (authError) throw authError;
+    if (!user) throw new Error("Please sign in first.");
+    if (!title || !content) throw new Error("Add a title and your content.");
+
+    const { error } = await window.pravahaDB
+      .from("posts")
+      .insert({
+        author_id: user.id,
+        category,
+        title,
+        content
+      });
+
+    if (error) throw error;
+
+    message.textContent = "Your post has been published!";
+    document.getElementById("post-title").value = "";
+    document.getElementById("post-content").value = "";
+  } catch (error) {
+    message.textContent = "Publishing failed: " + error.message;
+  }
+}
+</script>
+
 </body>
 </html>
